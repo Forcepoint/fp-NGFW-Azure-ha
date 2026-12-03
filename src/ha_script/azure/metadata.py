@@ -17,6 +17,12 @@ METADATA_HEADERS = {"Metadata": "true"}
 API_VERSION = "2021-02-01"
 ARM_RESOURCE = "https://management.azure.com/"
 
+# Transient IMDS statuses
+RETRY_STATUSES = (404, 410, 429, 500, 502, 503, 504)
+# Retries outlast twice the 70 s outage of 410
+RETRY_TOTAL = 7
+RETRY_BACKOFF_FACTOR = 1.25
+
 
 def get_metadata(path: str, params: Optional[dict] = None) -> Any:
     """Generic metadata retrieval.
@@ -25,7 +31,9 @@ def get_metadata(path: str, params: Optional[dict] = None) -> Any:
     :param extra_params: additional query parameters
     :return: parsed JSON response
     """
-    session = azure.session_with_retry()
+    session = azure.session_with_retry(
+        RETRY_STATUSES, RETRY_TOTAL, RETRY_BACKOFF_FACTOR
+    )
     url = f"{METADATA_URL}/{path}"
 
     if not params:
