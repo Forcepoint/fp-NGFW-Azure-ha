@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 
+## [1.2.1] - 2026-12-03
+
+- Robustness fixes for transient metadata errors
+
+
 ## [1.2.0] - 2026-09-10
 
 - Add support for moving multiple public IPs
